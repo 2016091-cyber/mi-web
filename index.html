@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Inicio de Sesión</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f0f0f0;
+    }
+    #loginBox {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+    #imageBox {
+        display: none;
+        text-align: center;
+    }
+    img {
+        width: 90vw;
+        height: auto;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div id="loginBox">
+    <h2>Iniciar Sesión</h2>
+    <input id="user" type="text" placeholder="Nombre de usuario"><br><br>
+    <input id="pass" type="password" placeholder="Contraseña"><br><br>
+    <button onclick="login()">Entrar</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<div id="imageBox">
+    <h2>HOLA LORENZO, SE DONDE VIVES</h2>
+</div>
+
+<script>
+function login() {
+    const pass = document.getElementById("pass").value;
+    if (pass === "BIGHUSH") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("imageBox").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Contraseña incorrecta";
+    }
+}
+</script>
+
+</body>
+</html>
